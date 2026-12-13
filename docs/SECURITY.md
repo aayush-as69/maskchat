@@ -6,7 +6,7 @@ Participants do not receive each other's real identity. The client receives an e
 
 ## Authentication
 
-Development authentication is intentionally weaker. Production requires the configured trusted-token or OIDC path.
+Development mode (`AUTH_MODE=development`) is intentionally weaker: an email from a supported domain is accepted directly through `POST /api/auth/preview`. Production requires `AUTH_MODE=trusted-token`; users present a short-lived HMAC-signed token from the institution gateway, or obtain one through the optional OIDC login, which stores it in an HttpOnly cookie.
 
 ## Alias separation
 
@@ -22,7 +22,7 @@ The implementation includes identity-based rate limits, cooldowns, repeat-violat
 
 ## Admin
 
-Admin endpoints are token-gated. Keep ADMIN_TOKEN secret and restrict its operational scope.
+Admin endpoints and `/api/metrics` require the `x-admin-token` header, compared in constant time. They return 503 when `ADMIN_TOKEN` is unset, and production requires it to be at least 32 characters. Keep `ADMIN_TOKEN` secret and restrict its operational scope.
 
 ## Production requirements
 

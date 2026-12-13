@@ -15,6 +15,8 @@ PILOT_END_AT=2026-10-31T18:00:00+05:30
 PILOT_SUPPORT_CONTACT=student-support@example.edu
 ```
 
+Optional settings: `PILOT_NOTICE` (text shown to participants) and `PILOT_REQUIRE_MENTOR_ACK` (mentor training acknowledgement, on unless set to `0`).
+
 Access is denied outside the configured window or for institutions not listed in `PILOT_ALLOWED_INSTITUTIONS`. Active verified sockets are counted per institution using the shared store; reaching the configured cap blocks new verification attempts without exposing identity information.
 
 ## Before opening the pilot
@@ -29,7 +31,7 @@ Access is denied outside the configured window or for institutions not listed in
 - [ ] Support contact is monitored during pilot hours.
 - [ ] At least one moderator is assigned for every enabled institution.
 - [ ] Pilot capacity is sized for the agreed cohort.
-- [ ] `/api/ready`, `/api/admin/observability`, and `/api/admin/pilot` have been checked.
+- [ ] `/api/ready`, `/api/admin/observability`, and `/api/admin/pilot` have been checked (`BASE_URL=... ADMIN_TOKEN=... ./scripts/pilot-preflight.sh` checks readiness, `/api/pilot/status` and `/api/admin/pilot`).
 - [ ] Security regression and load tests have passed in staging.
 
 ## During the pilot

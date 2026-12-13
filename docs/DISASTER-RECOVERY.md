@@ -22,7 +22,7 @@ export RETENTION_DAYS=30
 ./scripts/backup-postgres.sh
 ```
 
-The script creates a PostgreSQL custom-format dump plus a SHA-256 checksum. Upload the resulting files to a separate storage system using your organization's approved backup tooling. Never put cloud credentials in this repository.
+The script creates a PostgreSQL custom-format dump plus a SHA-256 checksum and deletes local dumps older than `RETENTION_DAYS` (default 30; `BACKUP_DIR` defaults to `./backups`). Set the optional `BACKUP_UPLOAD_COMMAND` to a shell command that receives the dump path as `$1` to copy it off-host. Otherwise upload the resulting files to a separate storage system using your organization's approved backup tooling. Never put cloud credentials in this repository.
 
 ### Scheduling example
 
@@ -54,7 +54,7 @@ CONFIRM_RESTORE=YES ./scripts/restore-postgres.sh /var/backups/maskchat/maskchat
 ```
 
 5. Start MaskChat against the restored database.
-6. Run `scripts/dr-smoke-test.sh`.
+6. Run `scripts/dr-smoke-test.sh` (checks `/api/ready` and `/api/health`; set `BASE_URL`, default `http://127.0.0.1:3001`).
 7. Check admin reports, bans, feedback, schedules and audit entries.
 8. Record restore duration and update the RTO if necessary.
 

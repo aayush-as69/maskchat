@@ -10,6 +10,12 @@ All `/api/admin/*` routes require the existing admin token.
 - `POST /api/admin/pilot/incidents` — record a pilot incident.
 - `POST /api/admin/pilot/incidents/:id/transition` — move an incident from `open` → `contained` → `resolved`.
 
+To save a snapshot for the shift log:
+
+```bash
+BASE_URL=https://chat.example.edu ADMIN_TOKEN=... OUTPUT_FILE=pilot-operations.json ./scripts/pilot-ops-snapshot.sh
+```
+
 Incident examples:
 
 ```json

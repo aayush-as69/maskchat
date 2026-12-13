@@ -25,15 +25,16 @@ State must live outside the function. Without `REDIS_URL`, matchmaking, rooms an
 
 ```env
 NODE_ENV=production
-AUTH_MODE=trusted-token            # or configure OIDC (see SSO.md)
+AUTH_MODE=trusted-token            # required in production; add OIDC_* to issue tokens via SSO (see SSO.md)
 ALIAS_SECRET=<random>
 IDENTITY_VERIFICATION_SECRET=<random>
 OFFENDER_REF_SECRET=<random>
 ADMIN_TOKEN=<32+ chars>
+# ALIAS_SECRET and IDENTITY_VERIFICATION_SECRET must also be 32+ chars
 CLIENT_ORIGIN=https://your-domain.com
 TRUST_PROXY=1
 REDIS_URL=redis://...              # required on Vercel
-POSTGRES_URL=postgres://...        # recommended
+POSTGRES_URL=postgres://...        # required when NODE_ENV=production
 ```
 
 For OIDC, set `OIDC_POST_LOGIN_REDIRECT=https://your-domain.com` and register `https://your-domain.com/api/auth/oidc/callback` with the identity provider.
